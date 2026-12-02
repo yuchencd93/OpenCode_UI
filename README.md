@@ -84,6 +84,11 @@ cd OpenCode_UI
 The build writes `build/distributions/OpenCode_UI-1.1.1.zip`; install it with
 **Settings → Plugins → ⚙ → Install Plugin from Disk…** and restart the IDE.
 
+> If `buildPlugin` fails with `instrumentCode ... <java.home>/Packages does not exist`, run Gradle
+> with a JetBrains Runtime as `JAVA_HOME` (for example
+> `/Applications/IntelliJ IDEA.app/Contents/jbr/Contents/Home` on macOS) or skip bytecode
+> instrumentation with `./gradlew buildPlugin -x instrumentCode` (this plugin has no `.form` files).
+
 ### Before you start
 
 - The plugin drives the `opencode` CLI, so install it first: <https://opencode.ai/download>
