@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "ai.opencode"
-version = "1.1.0"
+version = "1.1.1"
 
 repositories {
     mavenCentral()
@@ -41,6 +41,11 @@ intellijPlatform {
         }
 
         changeNotes = """
+            <h2>1.1.1 (fork)</h2>
+            <ul>
+                <li>Fix: Support OpenCode CLI v2 command syntax — the plugin now detects the CLI version, starts <code>opencode serve</code> and attaches the TUI with <code>--server</code> instead of the root <code>--hostname</code>/<code>--port</code> flags that v2 removed.</li>
+                <li>Fix: Health probe falls back to <code>/api/session</code> for v2 servers.</li>
+            </ul>
             <h2>1.1.0</h2>
             <ul>
                 <li>New: Custom base path support — added a "Custom base path" dropdown in the connection dialog, allowing users to specify a working directory for OpenCode terminal sessions. Automatically populated with detected project modules.</li>
