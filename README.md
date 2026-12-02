@@ -55,6 +55,46 @@ The plugin detects the installed CLI syntax automatically (`opencode --version`,
 > to the v1 REST/SSE API (`/session`, `/event`, ...), which v2 replaced with `/api/*`; those IDE
 > features therefore stay inactive until the v2 API migration lands. See issue #35 for status.
 
+## Install This Fork from GitHub
+
+This fork adds OpenCode CLI **v2** command compatibility on top of upstream `1.1.0`
+(see PR [#40](https://github.com/LaiZhou/OpenCode_UI/pull/40)). The plugin ID stays
+`ai.opencode.ide.jetbrains`, so installing this build replaces an already installed Marketplace
+version of the plugin.
+
+### Option A — Prebuilt release (recommended)
+
+1. Open the [releases page](https://github.com/yuchencd93/OpenCode_UI/releases).
+2. Download `OpenCode_UI-1.1.1.zip` from the latest release.
+3. In IntelliJ IDEA open **Settings → Plugins**, click **⚙** and choose **Install Plugin from Disk…**.
+4. Select the downloaded zip and confirm.
+5. Restart the IDE when prompted — the **OpenCode** tool window appears in the right sidebar.
+
+### Option B — Build from source
+
+Requirements: JDK 17+ (a JetBrains Runtime also works) and Git.
+
+```bash
+git clone https://github.com/yuchencd93/OpenCode_UI.git
+cd OpenCode_UI
+./gradlew buildPlugin            # macOS / Linux
+.\gradlew.bat buildPlugin        # Windows PowerShell / cmd
+```
+
+The build writes `build/distributions/OpenCode_UI-1.1.1.zip`; install it with
+**Settings → Plugins → ⚙ → Install Plugin from Disk…** and restart the IDE.
+
+### Before you start
+
+- The plugin drives the `opencode` CLI, so install it first: <https://opencode.ai/download>
+  (`npm install -g @opencode/cli`, Homebrew, or the installer script).
+- The plugin looks for the CLI on `PATH` and in the usual install locations
+  (`~/.opencode/bin`, Homebrew, `/usr/local/bin`, …).
+- v2 CLI support currently covers starting the terminal and the web UI; diff review / session sync
+  still need the v1 API and stay inactive with a v2 CLI until the v2 API migration lands
+  (see [OpenCode CLI versions](#opencode-cli-versions)).
+- Uninstall or roll back with **Settings → Plugins → Installed → OpenCode UI → Uninstall**.
+
 ## Installation
 
 **Plugin URL**: https://plugins.jetbrains.com/plugin/29744-opencode-ui
